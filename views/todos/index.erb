@@ -1,1 +1,41 @@
-<img src="/img/glhf.png">
+<h2>Att göra</h2>
+
+<% @todos.each do |todo| %>
+  <% if todo["completed"] == 0 %>
+    <div class="todos">
+      <h2><%= todo["name"] %></h2>
+      <p>Beskrivning: <%= todo["description"] %></p>
+
+      <form class="complete" action="/todo/<%= todo["id"] %>/complete" method="post">
+        <input type="submit" value="Färdig">
+      </form>
+
+        <a class="edit" href="/todo/<%= todo["id"] %>/edit">Ändra</a>
+
+      <form class="delete" action="/todo/<%= todo["id"] %>/delete" method="post">
+        <input type="submit" value="Ta bort">
+      </form>
+    </div>
+  <% end %>
+<% end %>
+
+<h2>Färdiga</h2>
+
+<% @todos.each do |todo| %>
+  <% if todo["completed"] == 1 %>
+    <div class="fardiga">
+      <h2><%= todo["name"] %></h2>
+      <p>Beskrivning: <%= todo["description"] %></p>
+
+      <form class="incomplete" action="/todo/<%= todo["id"] %>/incomplete" method="post">
+        <input type="submit" value="Gör ofärdig">
+      </form>
+      
+       <a class="edit" href="/todo/<%= todo["id"] %>/edit">Ändra</a>
+       
+      <form class="delete" action="/todo/<%= todo["id"] %>/delete" method="post">
+        <input type="submit" value="Ta bort">
+      </form>
+    </div>
+  <% end %>
+<% end %>
