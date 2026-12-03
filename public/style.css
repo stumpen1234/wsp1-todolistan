@@ -1,15 +1,51 @@
 body {
-  
+
   font-family: sans-serif;
   color: #666;
   background-color: #f1f1f1;
   font-size: x-large;
   margin: 1em;
-  
+ 
 }
 .todos {
+  display:flex;
+  flex-direction: row;
   list-style: none;
-  padding: 0;
+  border-bottom: 5px solid #ccc;
   background-color: white;
-  width:max-content;
+  width:auto;
+  align-items: center;
+  
+}
+.fardiga{
+display: flex;
+flex-direction: row;
+  list-style: none;
+  background-color: white;
+  width:auto;
+  align-items: center;
+
+  border-bottom: 5px solid #ccc;
+}
+.box{
+  display:flex;
+  
+}
+.box_ofardig {
+  display: flex;
+  
+  flex-direction: column;
+  margin-left:10px;
+  margin-right:10px;
+  
+}
+
+.box_fardig{
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+}
+a{
+  text-decoration:gray;
+  color: #666;
 }

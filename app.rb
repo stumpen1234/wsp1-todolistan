@@ -21,6 +21,11 @@ class App < Sinatra::Base
     get '/todo/new' do
       erb(:"todos/new")
     end
+    get '/todo/:id' do
+      id = params['id']
+      @todo = db.execute("SELECT * FROM todos WHERE id = ?", [id]).first
+      erb(:"todos/show")
+    end
     post '/todo' do
       name = params['ToDO_name']
       description = params['ToDO_description']
@@ -29,6 +34,7 @@ class App < Sinatra::Base
 
       redirect('/todo')
     end
+    
     post '/todo/:id/complete' do
       id = params['id']
       db.execute("UPDATE todos SET completed = 1 WHERE id = ?", [id])
