@@ -1,0 +1,12 @@
+<h2><%= @category['name'] %></h2>
+<p><%= @category['description'] %></p>
+
+<h3>Att göra i denna kategori:</h3>
+<ul>
+  <% @todo.each do |item| %>
+    <li><%= item['name'] %> - <%= item['description'] %></li>
+  <% end %>
+</ul>
+
+<p><a href="/categories">Tillbaka till alla kategorier</a></p>
+<p><a href="/todo">Tillbaka till alla todos</a></p>

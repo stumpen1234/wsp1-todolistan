@@ -1,13 +1,22 @@
-
-    <form action="/todo" method="post">
+<form action="/todo" method="post">
   <label>
     Ny_todo
     <input type="text" name="ToDO_name">
   </label>
+  
   <label>
     Beskrivning
     <input type="text" name="ToDO_description">
   </label>
 
- <input type="submit" value="Spara">
+  <label>
+    Kategori
+    <select name="category_id">
+      <% @categories.each do |category| %>
+        <option value="<%= category['id'] %>"><%= category['name'] %></option>
+      <% end %>
+    </select>
+  </label>
+
+  <input type="submit" value="Spara">
 </form>

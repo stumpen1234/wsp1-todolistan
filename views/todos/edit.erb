@@ -11,5 +11,16 @@
     <input type="text" name="ToDO_description" value="<%= @todo['description'] %>">
   </label>
 
+  <label>
+    Kategori
+    <select name="category_id">
+      <% @categories.each do |category| %>
+        <option value="<%= category['id'] %>" <%= 'selected' if category['id'] == @todo['category_id'] %>>
+          <%= category['name'] %>
+        </option>
+      <% end %>
+    </select>
+  </label>
+
   <input type="submit" value="Spara ändringar">
 </form>
